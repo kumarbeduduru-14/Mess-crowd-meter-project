@@ -1,4 +1,4 @@
-# Mess & Canteen Crowd Meter
+# Mess Crowd Meter
 
 A beginner-friendly Flask mini project. It provides:
 - QR-based demo check-in and check-out links
