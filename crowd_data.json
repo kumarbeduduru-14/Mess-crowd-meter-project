@@ -1,0 +1,34 @@
+{
+  "visitors": [
+    {
+      "name": "Guest",
+      "inside": false,
+      "checkin_time": "2026-12-05T21:23:59",
+      "checkout_time": "2026-12-05T21:29:43.117783"
+    },
+    {
+      "name": "Guest",
+      "inside": false,
+      "checkin_time": "2026-12-05T21:30:22.511900",
+      "checkout_time": "2026-12-05T21:30:27.875122"
+    },
+    {
+      "name": "Guest",
+      "inside": false,
+      "checkin_time": "2026-12-05T21:34:28.769660",
+      "checkout_time": "2026-12-05T21:34:47.351775"
+    },
+    {
+      "name": "Guest",
+      "inside": false,
+      "checkin_time": "2026-12-05T21:34:58.716675",
+      "checkout_time": "2026-12-05T21:35:05.079889"
+    },
+    {
+      "name": "Guest",
+      "inside": false,
+      "checkin_time": "2026-12-05T21:52:51.034560",
+      "checkout_time": "2026-12-05T22:17:44.480849"
+    }
+  ]
+}

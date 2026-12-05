@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mess & Canteen Crowd Meter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f2f5f9; color: #172033; }
+    header { background: #173b67; color: white; padding: 24px; text-align: center; }
+    main { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 16px; }
+    .card { background: white; border-radius: 14px; padding: 22px; box-shadow: 0 3px 12px #14213d12; }
+    .number { font-size: 38px; font-weight: bold; margin: 8px 0; color: #173b67; }
+    .bar { height: 14px; background: #e4eaf1; border-radius: 20px; overflow: hidden; }
+    #fill { height: 100%; width: 0%; background: #16a36a; transition: width .3s; }
+    a.button { display: inline-block; margin: 8px 8px 0 0; padding: 12px 18px; background: #1769aa; color: white; border-radius: 8px; text-decoration: none; }
+    .muted { color: #657187; font-size: 14px; }
+    footer { text-align: center; padding: 24px; color: #657187; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Mess & Canteen Crowd Meter</h1>
+  <p>Live seating availability and rush prediction</p>
+</header>
+<main>
+  <section class="grid">
+    <div class="card"><div class="muted">Total seats</div><div class="number" id="total">{{ status.total }}</div></div>
+    <div class="card"><div class="muted">Occupied seats</div><div class="number" id="occupied">{{ status.occupied }}</div></div>
+    <div class="card"><div class="muted">Available seats</div><div class="number" id="available">{{ status.available }}</div></div>
+    <div class="card"><div class="muted">Current rush prediction</div><div class="number" id="rush">{{ prediction[0] }}</div><div class="muted" id="prediction">{{ prediction[1] }}</div></div>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <h3>Seating usage</h3>
+    <div class="bar"><div id="fill" style="width:{{ status.percent }}%"></div></div>
+    <p class="muted"><span id="percent">{{ status.percent }}</span>% occupied · Last updated: <span id="updated">{{ status.updated }}</span></p>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <h3>Visitor check-in / check-out</h3>
+    <p>For this demo, add your name to the link. The QR page uses the sample name “Guest”.</p>
+    <a class="button" href="/checkin?name=Guest">Check In (Guest)</a>
+    <a class="button" href="/checkout?name=Guest">Check Out (Guest)</a>
+    <a class="button" href="/qr">Show QR Codes</a>
+  </section>
+  <p class="muted" style="text-align:center;margin-top:18px">Dashboard refreshes automatically every 5 seconds.</p>
+</main>
+<footer>College Canteen Crowd Meter · Mini Project Demo</footer>
+<script>
+async function refreshStatus() {
+  try {
+    const response = await fetch('/api/status');
+    const s = await response.json();
+    document.getElementById('total').textContent = s.total;
+    document.getElementById('occupied').textContent = s.occupied;
+    document.getElementById('available').textContent = s.available;
+    document.getElementById('rush').textContent = s.rush;
+    document.getElementById('prediction').textContent = s.prediction;
+    document.getElementById('percent').textContent = s.percent;
+    document.getElementById('updated').textContent = s.updated;
+    document.getElementById('fill').style.width = s.percent + '%';
+  } catch (e) { console.log('Could not refresh dashboard', e); }
+}
+setInterval(refreshStatus, 5000);
+</script>
+</body>
+</html>
